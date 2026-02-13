@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* LEFT SIDE IMAGE */
+.left {
+    width: 50%;
+    height: 100%;
+}
+
+.left img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* RIGHT SIDE */
+.right {
+    width: 50%;
+    background: white;
+    position: relative;
+    padding: 40px;
+    overflow-y: auto;
+}
+
+/* BIG COLLAGE */
+.collage {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.collage img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+
+.collage img:hover {
+    transform: scale(1.05);
+}
+
+/* Make last image big */
+.collage img:nth-child(5) {
+    grid-column: span 2;
+    height: 320px;
+}
+
+/* MESSAGE */
+.message {
+    font-size: 20px;
+    line-height: 1.8;
+    color: #ff3366;
+}
+
+/* Floating Hearts */
+.heart {
+    position: absolute;
+    color: rgba(255, 0, 0, 0.2);
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="left">
+    <img src="nk.jpeg" alt="My Love">
+</div>
+
+<div class="right">
+
+    <!-- BIG COLLAGE -->
+    <div class="collage">
+        <img src="naman.jpeg">
+        <img src="A.jpeg">
+        <img src="C.jpeg">
+        <img src="nkk.jpeg">
+        <img src="B.jpeg">
+    </div>
+
+    <!-- LOVE MESSAGE -->
+    <div class="message">
+        So finally we are here 🫣🫂❤️ <br><br>
+
+        A very happy Valentine's Day to my favourite person,  
+        my love, my everything ❤️ <br><br>
+
+        I can't express how much I loved this journey  
+        from being best friends to forever lovebirds 🔐❤️ <br><br>
+
+        Acha acha nahi likh raha aur English 😅  
+        Bas aise hi hamesha saath rehna 🫶🏻🧿 <br><br>
+
+        I love you so muchhhhh 😘💋🫂❤️ <br><br>
+
+        The moment you kissed me 💋,  
+        the moment you hugged me 🫂,  
+        even the moment you just looked at me from your pretty eyes 👀  
+        I fall more in love with you every single time 😚❤️ <br><br>
+
+        So once again, Happy Valentine's Day my love 🫂👀❤️🔐
+    </div>
+
+</div>
+
+<!-- SAME MUSIC -->
+<audio autoplay loop>
+    <source src="Itni Si Baat Hain Azhar 320 Kbps.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function createHearts() {
+    const right = document.querySelector('.right');
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "%";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+    right.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+setInterval(createHearts, 300);
+</script>
+
+</body>
+</html>

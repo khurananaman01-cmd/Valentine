@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Valentine? 💖</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* LEFT SIDE */
+.left {
+    width: 50%;
+    height: 100%;
+}
+
+.left img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* RIGHT SIDE */
+.right {
+    width: 50%;
+    background: white;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Floating Hearts */
+.heart {
+    position: absolute;
+    color: rgba(255, 0, 0, 0.2);
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+}
+
+h1 {
+    color: #ff3366;
+    font-size: 32px;
+    margin-bottom: 40px;
+    z-index: 2;
+}
+
+.buttons {
+    position: relative;
+    width: 100%;
+    height: 250px;
+}
+
+button {
+    padding: 12px 30px;
+    font-size: 18px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.yes {
+    background: #ff3366;
+    color: white;
+    position: absolute;
+    left: 35%;
+    top: 40%;
+}
+
+.no {
+    background: #f2f2f2;
+    color: #ff3366;
+    position: absolute;
+    left: 55%;
+    top: 40%;
+}
+
+.yes:hover {
+    transform: scale(1.1);
+}
+</style>
+</head>
+
+<body>
+
+<div class="left">
+    <img src="nk.jpeg" alt="My Love">
+</div>
+
+<div class="right">
+
+    <h1>Will You Be My Valentine? 💕</h1>
+
+    <div class="buttons">
+        <button class="yes" onclick="window.location.href='love2.html'">
+    Yes 💖🥰
+</button>
+ 
+       <button class="no" id="noBtn" onmouseover="moveButton()">No 😢</button>
+    </div>
+
+</div>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+    <source src="Itni Si Baat Hain Azhar 320 Kbps.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* Play music once */
+document.body.addEventListener("click", function() {
+    document.getElementById("bgMusic").play();
+}, { once: true });
+
+/* FIXED NO BUTTON */
+function moveButton() {
+    const button = document.getElementById("noBtn");
+    const container = document.querySelector(".buttons");
+
+    const maxX = container.clientWidth - button.offsetWidth;
+    const maxY = container.clientHeight - button.offsetHeight;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    button.style.left = x + "px";
+    button.style.top = y + "px";
+}
+
+/* YES CLICK → Go to second page */
+function accepted() {
+    window.location.href = "love.html";
+}
+
+/* Floating Hearts */
+function createHearts() {
+    const right = document.querySelector('.right');
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "%";
+    heart.style.fontSize = Math.random() * 20 + 10 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+    right.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+setInterval(createHearts, 300);
+
+</script>
+
+</body>
+</html>
